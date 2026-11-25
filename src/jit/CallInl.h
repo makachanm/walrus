@@ -477,4 +477,7 @@ static void emitCall(sljit_compiler* compiler, Instruction* instr)
 
     std::vector<TryBlock>& tryBlocks = context->compiler->tryBlocks();
     tryBlocks[context->currentTryBlock].throwJumps.push_back(jump);
+#if defined(WALRUS_PROFILER)
+    tryBlocks[context->currentTryBlock].throwInstrs.push_back(context->profileInstr);
+#endif
 }
