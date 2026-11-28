@@ -117,6 +117,10 @@ public:
 #if defined(WALRUS_PROFILER)
     void countAccess(uint64_t address, AccessKind kind) const
     {
+        if (m_readCounters == nullptr) {
+            return;
+        }
+
         uint64_t page = address >> m_pageShift;
 
         if (kind & ReadAccess) {
